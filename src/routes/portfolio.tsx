@@ -3,9 +3,6 @@ import { ArrowUpRight, Globe, MessageCircle, Phone } from "lucide-react";
 
 import { Reveal } from "../components/site/Reveal";
 import hypevaultShot from "../assets/portfolio/screenshots/hypevault.jpg";
-import amtplShot from "../assets/portfolio/screenshots/amtpl.jpg";
-import unikBiotechShot from "../assets/portfolio/screenshots/unik-biotech.jpg";
-import vineeRobotShot from "../assets/portfolio/screenshots/vinee-robot.jpg";
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
@@ -53,31 +50,6 @@ const projects: PortfolioItem[] = [
     screenshot: hypevaultShot,
     url: "https://aa-one-silk.vercel.app/",
     highlights: ["Sneaker Marketplace", "Verified Resale", "Mobile-First"],
-  },
-  {
-    title: "Vinee Robot",
-    description:
-      "Easy robot kits built with construction bricks, made for kids. A conversion-focused product site showcasing the full kit lineup on a modern e-commerce foundation.",
-    screenshot: vineeRobotShot,
-    imagePosition: "object-[center_8%]",
-    url: "https://vineerobot.com/",
-    highlights: ["E-commerce", "Kids' Products", "Product Catalog"],
-  },
-  {
-    title: "Ahire Machine Tools (AMTPL)",
-    description:
-      "Drilling machines, vices, and industrial machine tools manufacturer. A corporate site presenting their certified product catalog and manufacturing capabilities to B2B buyers.",
-    screenshot: amtplShot,
-    url: "https://amtplindia.com/",
-    highlights: ["Industrial Catalog", "B2B", "Corporate Site"],
-  },
-  {
-    title: "Unik Biotech Research",
-    description:
-      "Science-driven agri-inputs and soil enhancement solutions. A brand site detailing their research-backed product range for growers and distributors.",
-    screenshot: unikBiotechShot,
-    url: "https://unik-biotech-alpha.vercel.app/",
-    highlights: ["Agri-Inputs", "Research-Backed", "Distributor Network"],
   },
   {
     title: "WhatsApp CRM",
@@ -147,7 +119,7 @@ function PortfolioPage() {
             <p className="eyebrow mt-14 text-background/60">Our Clients' Projects</p>
           </Reveal>
 
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((p, i) => {
               const media = p.screenshot ? (
                 <div className="aspect-video w-full shrink-0 overflow-hidden bg-muted">
