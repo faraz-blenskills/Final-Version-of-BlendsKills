@@ -11,19 +11,7 @@ import { LogoRail, type LogoRailItem } from "../components/site/LogoRail";
 import heroMotion from "../assets/hero-motion.mp4";
 import howWeExecuteMotion from "../assets/how-we-execute-motion.mp4";
 import { brandLogos } from "../components/site/brandLogos";
-import canvaLogo from "../assets/logo-rail/canva.png";
-import reactLogo from "../assets/logo-rail/react.png";
-import nodejsLogo from "../assets/logo-rail/nodejs.png";
-import wordpressLogo from "../assets/logo-rail/wordpress.png";
-import hubspotLogo from "../assets/logo-rail/hubspot.png";
-import hostingerLogo from "../assets/logo-rail/hostinger.png";
-import googleAdsLogo from "../assets/logo-rail/google-ads.png";
-import zapierLogo from "../assets/logo-rail/zapier.png";
-import cloudflareLogo from "../assets/logo-rail/cloudflare.png";
-import openaiLogo from "../assets/logo-rail/openai.png";
-import claudeLogo from "../assets/logo-rail/claude.png";
-import googleAnalyticsLogo from "../assets/logo-rail/google-analytics.png";
-import metaLogo from "../assets/logo-rail/meta.png";
+import { techLogos } from "../components/site/techLogos";
 import msmeLogo from "../assets/certifications/msme-ministry.png";
 import mcaLogo from "../assets/certifications/mca-ministry.png";
 
@@ -110,24 +98,9 @@ const testimonials = [
   },
 ];
 
-const logoRailRowA: LogoRailItem[] = [
-  { name: "Canva", logo: canvaLogo },
-  { name: "React", logo: reactLogo },
-  { name: "Node.js", logo: nodejsLogo },
-  { name: "WordPress", logo: wordpressLogo },
-  { name: "HubSpot", logo: hubspotLogo },
-  { name: "Hostinger", logo: hostingerLogo },
-  { name: "Google Ads", logo: googleAdsLogo },
-];
-
-const logoRailRowB: LogoRailItem[] = [
-  { name: "Zapier", logo: zapierLogo },
-  { name: "Cloudflare", logo: cloudflareLogo },
-  { name: "OpenAI", logo: openaiLogo },
-  { name: "Claude", logo: claudeLogo },
-  { name: "Google Analytics", logo: googleAnalyticsLogo },
-  { name: "Meta", logo: metaLogo },
-];
+const logoRailItems: LogoRailItem[] = techLogos.map(({ title, logo }) => ({ name: title, logo }));
+const logoRailRowA = logoRailItems.slice(0, 7);
+const logoRailRowB = logoRailItems.slice(7);
 
 function Index() {
   const heroRef = useRef<HTMLDivElement>(null);

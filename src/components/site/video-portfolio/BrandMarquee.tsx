@@ -4,31 +4,36 @@ import { DriftMarquee } from "./primitives";
 const TILE_WIDTH = 420;
 const TILE_GAP = 12;
 
-const darkBrands = brandLogos.filter((b) => b.tone === "dark");
-const lightBrands = brandLogos.filter((b) => b.tone === "light");
-
 /**
- * A row that strictly alternates dark and light tiles. It holds an equal
- * number of each, so the pattern also holds where the row loops back on
+ * Two rows that strictly alternate dark and light tiles. Each holds an equal
+ * number of each, so the pattern also holds where a row loops back on
  * itself. With uneven counts a row leaves out a few of the larger group;
- * the offsets let row two pick up the brands row one left out.
+ * row two starts on a different pair and takes the light logos from the end
+ * of the list, so every logo appears in at least one row.
  */
-function alternatingRow(darkOffset: number, lightOffset: number): BrandLogo[] {
-  const count = Math.min(darkBrands.length, lightBrands.length);
-  if (count === 0) return brandLogos;
-  return Array.from({ length: count }).flatMap((_, i) => [
-    darkBrands[(i + darkOffset) % darkBrands.length]!,
-    lightBrands[(i + lightOffset) % lightBrands.length]!,
-  ]);
+function alternatingRows(logos: readonly BrandLogo[]): [BrandLogo[], BrandLogo[]] {
+  const dark = logos.filter((b) => b.tone === "dark");
+  const light = logos.filter((b) => b.tone === "light");
+  const pairs = Math.min(dark.length, light.length);
+  if (pairs === 0) return [[...logos], [...logos]];
+
+  const row = (darkOffset: number, lightOffset: number) =>
+    Array.from({ length: pairs }).flatMap((_, i) => [
+      dark[(i + darkOffset) % dark.length]!,
+      light[(i + lightOffset) % light.length]!,
+    ]);
+  return [row(0, 0), row(Math.floor(pairs / 2), light.length - pairs)];
 }
 
-const pairs = Math.min(darkBrands.length, lightBrands.length);
-const rowOne = alternatingRow(0, 0);
-// Starts on a different pair, and takes the light brands from the end of
-// the list so every brand appears in at least one row.
-const rowTwo = alternatingRow(Math.floor(pairs / 2), lightBrands.length - pairs);
-
-function BrandTile({ brand, hidden }: { brand: BrandLogo; hidden: boolean }) {
+function BrandTile({
+  brand,
+  hidden,
+  whiteOnDark,
+}: {
+  brand: BrandLogo;
+  hidden: boolean;
+  whiteOnDark: boolean;
+}) {
   const dark = brand.tone === "dark";
   return (
     <div
@@ -54,6 +59,8 @@ function BrandTile({ brand, hidden }: { brand: BrandLogo; hidden: boolean }) {
           loading="lazy"
           draggable={false}
           className="block max-h-[120px] max-w-[320px] object-contain transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+          // Colour artwork made for light backgrounds turns solid white.
+          style={dark && whiteOnDark ? { filter: "brightness(0) invert(1)" } : undefined}
         />
       </span>
       <span
@@ -68,15 +75,33 @@ function BrandTile({ brand, hidden }: { brand: BrandLogo; hidden: boolean }) {
   );
 }
 
-export function BrandMarquee() {
+const brandRows = alternatingRows(brandLogos);
+
+/**
+ * The drifting logo carousel under the portfolio heroes. Shows the brands
+ * we've helped to grow unless given another list; `whiteOnDark` is for
+ * logos that only come in colour versions for light backgrounds.
+ */
+export function BrandMarquee({
+  logos,
+  label = "Brands we've helped to grow",
+  whiteOnDark = false,
+}: {
+  logos?: readonly BrandLogo[];
+  label?: string;
+  whiteOnDark?: boolean;
+}) {
+  const rows = logos ? alternatingRows(logos) : brandRows;
   return (
     <DriftMarquee
-      label="Brands we've helped to grow"
-      rows={[rowOne, rowTwo]}
+      label={label}
+      rows={rows}
       tileWidth={TILE_WIDTH}
       gap={TILE_GAP}
       className="flex flex-col gap-3 bg-[#0C0C0C] pb-10 pt-24 sm:pt-32 md:pt-40"
-      renderItem={(brand, focusable) => <BrandTile brand={brand} hidden={!focusable} />}
+      renderItem={(brand, focusable) => (
+        <BrandTile brand={brand} hidden={!focusable} whiteOnDark={whiteOnDark} />
+      )}
     />
   );
 }

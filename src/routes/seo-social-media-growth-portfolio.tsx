@@ -6,6 +6,7 @@ import { AboutSection } from "../components/site/video-portfolio/AboutSection";
 import { ServicesSection } from "../components/site/video-portfolio/ServicesSection";
 import { FeatureStack } from "../components/site/video-portfolio/FeatureCard";
 import { ClosingSection } from "../components/site/video-portfolio/ClosingSection";
+import { techLogos } from "../components/site/techLogos";
 import {
   CONSULT_URL,
   aboutText,
@@ -54,7 +55,7 @@ function SeoSocialMediaGrowthPortfolioPage() {
   return (
     <div className="kanit-portfolio" style={{ backgroundColor: "#0C0C0C", overflowX: "clip" }}>
       <IntroHero links={heroLinks} intro={heroIntro} tagline={heroTagline} />
-      <BrandMarquee />
+      <BrandMarquee logos={techLogos} label="Powered by Advance Technologies" whiteOnDark />
       <AboutSection text={aboutText} />
       <ServicesSection services={services} />
       <FeatureStack id="platforms" heading="Platforms" cards={platforms} />
