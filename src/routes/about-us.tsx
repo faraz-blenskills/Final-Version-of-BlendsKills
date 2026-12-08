@@ -18,7 +18,6 @@ import omPolPhoto from "../assets/team/om-pol.jpg";
 import farazSayyedPhoto from "../assets/team/faraz-sayyed.jpg";
 import saraBakshiPhoto from "../assets/team/sara-bakshi.jpg";
 import yashJagtapPhoto from "../assets/team/yash-jagtap.jpg";
-import sahilPardeshiPhoto from "../assets/team/sahil-pardeshi.jpg";
 
 export const Route = createFileRoute("/about-us")({
   head: () => ({
@@ -130,13 +129,6 @@ const team: TeamMember[] = [
       "Creativity with consistency creates impact. I believe in learning, experimenting, and creating content that connects.",
     photo: yashJagtapPhoto,
     photoPosition: "50% 6%",
-  },
-  {
-    name: "Sahil Pardeshi",
-    role: "Senior Developer",
-    quote: "Perfection is not attainable, but if we chase perfection we can catch excellence.",
-    photo: sahilPardeshiPhoto,
-    photoPosition: "50% 10%",
   },
 ];
 
