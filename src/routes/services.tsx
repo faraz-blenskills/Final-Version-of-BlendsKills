@@ -176,7 +176,7 @@ const services: ImmersiveServiceItem[] = [
     img: videoProductionContentCreation,
     video: videoProductionContentCreationVideo,
     modalBg: videoProductionContentCreationBg,
-    secondaryCta: { label: "Visit Our Portfolio", to: "/brand-content-social-portfolio" },
+    secondaryCta: { label: "Visit Our Portfolio", to: "/video-production-portfolio" },
   },
 ];
 

@@ -166,7 +166,10 @@
     font-family: var(--font-sans);
     font-weight: 450;
     -webkit-font-smoothing: antialiased;
+    /* `clip` stops horizontal overflow like `hidden` but, unlike it, doesn't
+       make <body> a scroll container, which silently breaks position:sticky. */
     overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1,
@@ -223,6 +226,20 @@
 
 @utility veil {
   background-image: var(--gradient-veil);
+}
+
+@utility hero-heading {
+  background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Video Production portfolio uses Kanit (loaded by that route only). Headings
+   need it explicitly because the base layer pins them to the display font. */
+.video-portfolio,
+.video-portfolio :where(h1, h2, h3, h4, h5, h6) {
+  font-family: "Kanit", sans-serif;
 }
 
 @utility glass-pill {

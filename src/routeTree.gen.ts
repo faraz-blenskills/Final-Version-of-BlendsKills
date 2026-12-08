@@ -18,6 +18,7 @@ import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TechnologySoftwarePortfolioRouteImport } from './routes/technology-software-portfolio'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
+import { Route as VideoProductionPortfolioRouteImport } from './routes/video-production-portfolio'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -67,6 +68,12 @@ const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
   path: '/terms-and-conditions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VideoProductionPortfolioRoute =
+  VideoProductionPortfolioRouteImport.update({
+    id: '/video-production-portfolio',
+    path: '/video-production-portfolio',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/technology-software-portfolio': typeof TechnologySoftwarePortfolioRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/video-production-portfolio': typeof VideoProductionPortfolioRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -89,6 +97,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/technology-software-portfolio': typeof TechnologySoftwarePortfolioRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/video-production-portfolio': typeof VideoProductionPortfolioRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -101,6 +110,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/technology-software-portfolio': typeof TechnologySoftwarePortfolioRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/video-production-portfolio': typeof VideoProductionPortfolioRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -114,6 +124,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/technology-software-portfolio'
     | '/terms-and-conditions'
+    | '/video-production-portfolio'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -125,6 +136,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/technology-software-portfolio'
     | '/terms-and-conditions'
+    | '/video-production-portfolio'
   id:
     | '__root__'
     | '/'
@@ -136,6 +148,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/technology-software-portfolio'
     | '/terms-and-conditions'
+    | '/video-production-portfolio'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -148,6 +161,7 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRoute
   TechnologySoftwarePortfolioRoute: typeof TechnologySoftwarePortfolioRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
+  VideoProductionPortfolioRoute: typeof VideoProductionPortfolioRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -215,6 +229,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsAndConditionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/video-production-portfolio': {
+      id: '/video-production-portfolio'
+      path: '/video-production-portfolio'
+      fullPath: '/video-production-portfolio'
+      preLoaderRoute: typeof VideoProductionPortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -228,6 +249,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRoute,
   TechnologySoftwarePortfolioRoute: TechnologySoftwarePortfolioRoute,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
+  VideoProductionPortfolioRoute: VideoProductionPortfolioRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
