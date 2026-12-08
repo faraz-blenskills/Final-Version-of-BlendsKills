@@ -235,10 +235,13 @@
   -webkit-text-fill-color: transparent;
 }
 
-/* Video Production portfolio uses Kanit (loaded by that route only). Headings
-   need it explicitly because the base layer pins them to the display font. */
+/* The Video Production and Performance Marketing portfolios use Kanit (loaded
+   by those routes only). Headings need it explicitly because the base layer
+   pins them to the display font. */
 .video-portfolio,
-.video-portfolio :where(h1, h2, h3, h4, h5, h6) {
+.video-portfolio :where(h1, h2, h3, h4, h5, h6),
+.kanit-portfolio,
+.kanit-portfolio :where(h1, h2, h3, h4, h5, h6) {
   font-family: "Kanit", sans-serif;
 }
 

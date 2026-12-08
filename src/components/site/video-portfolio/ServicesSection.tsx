@@ -1,7 +1,13 @@
 import { FadeIn } from "./primitives";
-import { services } from "./data";
+import { services as videoServices } from "./data";
 
-export function ServicesSection() {
+export type ServiceItem = { name: string; description: string };
+
+export function ServicesSection({
+  services = videoServices,
+}: {
+  services?: readonly ServiceItem[];
+}) {
   return (
     <section
       id="services"

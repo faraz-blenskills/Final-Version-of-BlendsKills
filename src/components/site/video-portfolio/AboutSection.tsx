@@ -20,7 +20,8 @@ const decorations = [
   },
   {
     src: `${DECOR_BASE}/lego_icon-1.703bb594.png`,
-    className: "right-[1%] top-[4%] w-[120px] sm:right-[2%] sm:w-[160px] md:right-[4%] md:w-[210px]",
+    className:
+      "right-[1%] top-[4%] w-[120px] sm:right-[2%] sm:w-[160px] md:right-[4%] md:w-[210px]",
     delay: 0.15,
     x: 80,
   },
@@ -36,7 +37,7 @@ const decorations = [
 const aboutText =
   "With more than eight years of experience in digital growth, we focus on video production, reels, motion graphics and content that brands can build on. We truly enjoy working with businesses that aim to stand out and present their best image. Let's build something incredible together!";
 
-export function AboutSection() {
+export function AboutSection({ text = aboutText }: { text?: string }) {
   return (
     <section
       id="about"
@@ -66,7 +67,7 @@ export function AboutSection() {
             </h2>
           </FadeIn>
           <AnimatedText
-            text={aboutText}
+            text={text}
             className="max-w-[560px] text-center font-medium leading-relaxed text-[#D7E2EA]"
             style={{ fontSize: "clamp(1rem, 2vw, 1.35rem)" }}
           />

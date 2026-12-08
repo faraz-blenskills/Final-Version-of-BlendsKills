@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Play } from "lucide-react";
 
 import { marqueeRowOne, marqueeRowTwo, type MarqueeClip } from "./data";
+import { DriftMarquee } from "./primitives";
 
 const TILE_WIDTH = 420;
 const TILE_GAP = 12; // gap-3
@@ -64,69 +65,17 @@ function MarqueeTile({
 }
 
 export function MarqueeSection({ onPlay }: { onPlay: (clip: MarqueeClip) => void }) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const rowOneRef = useRef<HTMLDivElement>(null);
-  const rowTwoRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    // Each row holds three identical copies of its clips. Sliding a row by
-    // exactly one copy's width and looping makes the motion endless: row one
-    // drifts left, row two drifts right, on their own, without any scrolling.
-    const section = sectionRef.current;
-    const rowOne = rowOneRef.current;
-    const rowTwo = rowTwoRef.current;
-    if (!section || !rowOne || !rowTwo) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const drift = (row: HTMLDivElement, count: number, direction: 1 | -1) => {
-      const distance = count * (TILE_WIDTH + TILE_GAP);
-      const from = direction === -1 ? 0 : -distance;
-      const to = direction === -1 ? -distance : 0;
-      return row.animate(
-        [{ transform: `translate3d(${from}px, 0, 0)` }, { transform: `translate3d(${to}px, 0, 0)` }],
-        { duration: (distance / SPEED) * 1000, iterations: Infinity, easing: "linear" },
-      );
-    };
-
-    const animations = [drift(rowOne, marqueeRowOne.length, -1), drift(rowTwo, marqueeRowTwo.length, 1)];
-
-    // Rest while the section is off screen so it costs nothing elsewhere.
-    const observer = new IntersectionObserver(([entry]) => {
-      animations.forEach((animation) => (entry?.isIntersecting ? animation.play() : animation.pause()));
-    });
-    observer.observe(section);
-
-    return () => {
-      observer.disconnect();
-      animations.forEach((animation) => animation.cancel());
-    };
-  }, []);
-
-  const rows = [
-    { ref: rowOneRef, clips: marqueeRowOne },
-    { ref: rowTwoRef, clips: marqueeRowTwo },
-  ];
-
   return (
-    <section
-      ref={sectionRef}
-      aria-label="Video work"
+    <DriftMarquee
+      label="Video work"
+      rows={[marqueeRowOne, marqueeRowTwo]}
+      tileWidth={TILE_WIDTH}
+      gap={TILE_GAP}
+      speed={SPEED}
       className="flex flex-col gap-3 bg-[#0C0C0C] pb-10 pt-24 sm:pt-32 md:pt-40"
-    >
-      {rows.map(({ ref, clips }, r) => (
-        <div key={r} ref={ref} className="flex w-max gap-3" style={{ willChange: "transform" }}>
-          {[0, 1, 2].flatMap((copy) =>
-            clips.map((clip, i) => (
-              <MarqueeTile
-                key={`${copy}-${i}`}
-                clip={clip}
-                focusable={copy === 1}
-                onPlay={onPlay}
-              />
-            )),
-          )}
-        </div>
-      ))}
-    </section>
+      renderItem={(clip, focusable) => (
+        <MarqueeTile clip={clip} focusable={focusable} onPlay={onPlay} />
+      )}
+    />
   );
 }

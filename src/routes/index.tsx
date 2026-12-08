@@ -10,15 +10,7 @@ import { ArcImageCarousel, type ArcCarouselItem } from "../components/site/ArcIm
 import { LogoRail, type LogoRailItem } from "../components/site/LogoRail";
 import heroMotion from "../assets/hero-motion.mp4";
 import howWeExecuteMotion from "../assets/how-we-execute-motion.mp4";
-import adypuCommunity from "../assets/portfolio/adypu-community.png";
-import vibrantHr from "../assets/portfolio/vibrant-hr.png";
-import communityStay from "../assets/portfolio/community-stay.png";
-import jobizzaLogo from "../assets/portfolio/jobizza.png";
-import zyphersLogo from "../assets/portfolio/zyphers.png";
-import toyworldHotwheels from "../assets/portfolio/toyworld-hotwheels.png";
-import diamondWaterPark from "../assets/portfolio/diamond-water-park.png";
-import imagicaaLogo from "../assets/portfolio/imagicaa.png";
-import digiGrowHub from "../assets/portfolio/digi-grow-hub.png";
+import { brandLogos } from "../components/site/brandLogos";
 import canvaLogo from "../assets/logo-rail/canva.png";
 import reactLogo from "../assets/logo-rail/react.png";
 import nodejsLogo from "../assets/logo-rail/nodejs.png";
@@ -94,17 +86,8 @@ const whyCards = [
   },
 ];
 
-const portfolioLogos: ArcCarouselItem[] = [
-  { title: "ADYPU Community", logo: adypuCommunity },
-  { title: "Vibrant HR", logo: vibrantHr },
-  { title: "Community Stay", logo: communityStay },
-  { title: "Jobizza", logo: jobizzaLogo },
-  { title: "Zypher's", logo: zyphersLogo },
-  { title: "Toyworld Hot Wheels", logo: toyworldHotwheels },
-  { title: "Diamond Water Park", logo: diamondWaterPark },
-  { title: "Imagicaa", logo: imagicaaLogo },
-  { title: "Digi Grow Hub", logo: digiGrowHub },
-];
+// Shared with the Performance Marketing portfolio's logo carousel.
+const portfolioLogos: ArcCarouselItem[] = brandLogos;
 
 const testimonials = [
   {
