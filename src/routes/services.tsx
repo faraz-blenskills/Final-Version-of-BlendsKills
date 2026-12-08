@@ -113,7 +113,7 @@ const services: ImmersiveServiceItem[] = [
     img: brandingCreativeDesign,
     video: brandingCreativeDesignVideo,
     modalBg: brandingCreativeDesignBg,
-    secondaryCta: { label: "Visit Our Portfolio", to: "/brand-content-social-portfolio" },
+    secondaryCta: { label: "Visit Our Portfolio", to: "/branding-creative-design-portfolio" },
   },
   {
     num: "04",
@@ -155,7 +155,7 @@ const services: ImmersiveServiceItem[] = [
     img: seoSocialMediaGrowth,
     video: seoSocialMediaGrowthVideo,
     modalBg: seoSocialMediaGrowthBg,
-    secondaryCta: { label: "Visit Our Portfolio", to: "/brand-content-social-portfolio" },
+    secondaryCta: { label: "Visit Our Portfolio", to: "/seo-social-media-growth-portfolio" },
   },
   {
     num: "06",

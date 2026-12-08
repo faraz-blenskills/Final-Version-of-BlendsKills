@@ -12,9 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as BrandContentSocialPortfolioRouteImport } from './routes/brand-content-social-portfolio'
+import { Route as BrandingCreativeDesignPortfolioRouteImport } from './routes/branding-creative-design-portfolio'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as PerformanceMarketingResultsRouteImport } from './routes/performance-marketing-results'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as SeoSocialMediaGrowthPortfolioRouteImport } from './routes/seo-social-media-growth-portfolio'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TechnologySoftwarePortfolioRouteImport } from './routes/technology-software-portfolio'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
@@ -36,6 +38,12 @@ const BrandContentSocialPortfolioRoute =
     path: '/brand-content-social-portfolio',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BrandingCreativeDesignPortfolioRoute =
+  BrandingCreativeDesignPortfolioRouteImport.update({
+    id: '/branding-creative-design-portfolio',
+    path: '/branding-creative-design-portfolio',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ContactUsRoute = ContactUsRouteImport.update({
   id: '/contact-us',
   path: '/contact-us',
@@ -52,6 +60,12 @@ const PortfolioRoute = PortfolioRouteImport.update({
   path: '/portfolio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SeoSocialMediaGrowthPortfolioRoute =
+  SeoSocialMediaGrowthPortfolioRouteImport.update({
+    id: '/seo-social-media-growth-portfolio',
+    path: '/seo-social-media-growth-portfolio',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
@@ -79,9 +93,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/brand-content-social-portfolio': typeof BrandContentSocialPortfolioRoute
+  '/branding-creative-design-portfolio': typeof BrandingCreativeDesignPortfolioRoute
   '/contact-us': typeof ContactUsRoute
   '/performance-marketing-results': typeof PerformanceMarketingResultsRoute
   '/portfolio': typeof PortfolioRoute
+  '/seo-social-media-growth-portfolio': typeof SeoSocialMediaGrowthPortfolioRoute
   '/services': typeof ServicesRoute
   '/technology-software-portfolio': typeof TechnologySoftwarePortfolioRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
@@ -91,9 +107,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/brand-content-social-portfolio': typeof BrandContentSocialPortfolioRoute
+  '/branding-creative-design-portfolio': typeof BrandingCreativeDesignPortfolioRoute
   '/contact-us': typeof ContactUsRoute
   '/performance-marketing-results': typeof PerformanceMarketingResultsRoute
   '/portfolio': typeof PortfolioRoute
+  '/seo-social-media-growth-portfolio': typeof SeoSocialMediaGrowthPortfolioRoute
   '/services': typeof ServicesRoute
   '/technology-software-portfolio': typeof TechnologySoftwarePortfolioRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
@@ -104,9 +122,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/brand-content-social-portfolio': typeof BrandContentSocialPortfolioRoute
+  '/branding-creative-design-portfolio': typeof BrandingCreativeDesignPortfolioRoute
   '/contact-us': typeof ContactUsRoute
   '/performance-marketing-results': typeof PerformanceMarketingResultsRoute
   '/portfolio': typeof PortfolioRoute
+  '/seo-social-media-growth-portfolio': typeof SeoSocialMediaGrowthPortfolioRoute
   '/services': typeof ServicesRoute
   '/technology-software-portfolio': typeof TechnologySoftwarePortfolioRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
@@ -118,9 +138,11 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/brand-content-social-portfolio'
+    | '/branding-creative-design-portfolio'
     | '/contact-us'
     | '/performance-marketing-results'
     | '/portfolio'
+    | '/seo-social-media-growth-portfolio'
     | '/services'
     | '/technology-software-portfolio'
     | '/terms-and-conditions'
@@ -130,9 +152,11 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/brand-content-social-portfolio'
+    | '/branding-creative-design-portfolio'
     | '/contact-us'
     | '/performance-marketing-results'
     | '/portfolio'
+    | '/seo-social-media-growth-portfolio'
     | '/services'
     | '/technology-software-portfolio'
     | '/terms-and-conditions'
@@ -142,9 +166,11 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/brand-content-social-portfolio'
+    | '/branding-creative-design-portfolio'
     | '/contact-us'
     | '/performance-marketing-results'
     | '/portfolio'
+    | '/seo-social-media-growth-portfolio'
     | '/services'
     | '/technology-software-portfolio'
     | '/terms-and-conditions'
@@ -155,9 +181,11 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
   BrandContentSocialPortfolioRoute: typeof BrandContentSocialPortfolioRoute
+  BrandingCreativeDesignPortfolioRoute: typeof BrandingCreativeDesignPortfolioRoute
   ContactUsRoute: typeof ContactUsRoute
   PerformanceMarketingResultsRoute: typeof PerformanceMarketingResultsRoute
   PortfolioRoute: typeof PortfolioRoute
+  SeoSocialMediaGrowthPortfolioRoute: typeof SeoSocialMediaGrowthPortfolioRoute
   ServicesRoute: typeof ServicesRoute
   TechnologySoftwarePortfolioRoute: typeof TechnologySoftwarePortfolioRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
@@ -187,6 +215,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BrandContentSocialPortfolioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/branding-creative-design-portfolio': {
+      id: '/branding-creative-design-portfolio'
+      path: '/branding-creative-design-portfolio'
+      fullPath: '/branding-creative-design-portfolio'
+      preLoaderRoute: typeof BrandingCreativeDesignPortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact-us': {
       id: '/contact-us'
       path: '/contact-us'
@@ -206,6 +241,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio'
       fullPath: '/portfolio'
       preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seo-social-media-growth-portfolio': {
+      id: '/seo-social-media-growth-portfolio'
+      path: '/seo-social-media-growth-portfolio'
+      fullPath: '/seo-social-media-growth-portfolio'
+      preLoaderRoute: typeof SeoSocialMediaGrowthPortfolioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -243,9 +285,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
   BrandContentSocialPortfolioRoute: BrandContentSocialPortfolioRoute,
+  BrandingCreativeDesignPortfolioRoute: BrandingCreativeDesignPortfolioRoute,
   ContactUsRoute: ContactUsRoute,
   PerformanceMarketingResultsRoute: PerformanceMarketingResultsRoute,
   PortfolioRoute: PortfolioRoute,
+  SeoSocialMediaGrowthPortfolioRoute: SeoSocialMediaGrowthPortfolioRoute,
   ServicesRoute: ServicesRoute,
   TechnologySoftwarePortfolioRoute: TechnologySoftwarePortfolioRoute,
   TermsAndConditionsRoute: TermsAndConditionsRoute,

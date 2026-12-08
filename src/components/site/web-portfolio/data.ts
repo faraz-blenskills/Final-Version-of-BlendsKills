@@ -1,5 +1,16 @@
+import {
+  BarChart3,
+  BellRing,
+  CalendarClock,
+  FileSearch,
+  MessageCircle,
+  Users,
+  Workflow,
+} from "lucide-react";
+
 import hypevaultShot from "../../../assets/portfolio/screenshots/hypevault.jpg";
 
+import type { CardStatus, Feature } from "../video-portfolio/FeatureCard";
 import type { ServiceItem } from "../video-portfolio/ServicesSection";
 
 // Copy for the Website & App Development portfolio, taken from the service
@@ -48,38 +59,84 @@ export type WebProject = {
   highlights: string[];
   /** Live site, for shipped work. */
   url?: string;
+  /** Mobile screenshot, shown in a phone frame. */
   screenshot?: string;
-  /** Shown instead of a live link while a product is still being built. */
-  status?: string;
+  /** Defaults to a green "Live". */
+  status?: CardStatus;
+  /** What the product does, for cards without a screenshot. */
+  features?: readonly Feature[];
 };
 
-export const projects: WebProject[] = [
-  {
-    title: "HypeVault",
-    category: "Sneaker Marketplace · Live Site",
-    description:
-      "Authentic sneakers & preowned luxury resale marketplace for Gen Z. A fast, mobile first storefront built to browse, list, and buy verified pieces with confidence.",
-    highlights: ["Sneaker Marketplace", "Verified Resale", "Mobile First"],
-    url: "https://aa-one-silk.vercel.app/",
-    screenshot: hypevaultShot,
-  },
-  {
-    title: "WhatsApp CRM",
-    category: "Sales CRM · In Development",
-    description:
-      "A WhatsApp native CRM built to manage leads, conversations and follow ups without ever leaving the chat window. Currently in active development for teams that run their sales process over WhatsApp.",
-    highlights: ["WhatsApp Native", "Lead Management", "In Chat Follow Ups"],
-    status: "In Development",
-  },
-  {
-    title: "TalentForge AI",
-    category: "AI Recruitment · In Development",
-    description:
-      "A multi agent AI recruitment platform that automates resume screening, candidate and job matching, interview scheduling and hiring analytics using NLP, LLMs and RAG. An in house research build exploring what agentic AI can do for hiring.",
-    highlights: ["Multi Agent AI", "Resume Screening", "Hiring Analytics"],
-    status: "In Development",
-  },
-];
+const inDevelopment: CardStatus = { label: "In Development", live: false };
+
+export const hypeVault: WebProject = {
+  title: "HypeVault",
+  category: "Sneaker Marketplace · Live Site",
+  description:
+    "Authentic sneakers & preowned luxury resale marketplace for Gen Z. A fast, mobile first storefront built to browse, list, and buy verified pieces with confidence.",
+  highlights: ["Sneaker Marketplace", "Verified Resale", "Mobile First"],
+  url: "https://aa-one-silk.vercel.app/",
+  screenshot: hypevaultShot,
+};
+
+export const whatsappCrm: WebProject = {
+  title: "WhatsApp CRM",
+  category: "Sales CRM · In Development",
+  description:
+    "A WhatsApp native CRM built to manage leads, conversations and follow ups without ever leaving the chat window. Currently in active development for teams that run their sales process over WhatsApp.",
+  highlights: ["WhatsApp Native", "Lead Management", "In Chat Follow Ups"],
+  status: inDevelopment,
+  features: [
+    {
+      icon: MessageCircle,
+      title: "Lives in WhatsApp",
+      text: "Every conversation handled without leaving the chat window.",
+    },
+    {
+      icon: Users,
+      title: "Lead management",
+      text: "Leads and where each one stands, kept in one place.",
+    },
+    {
+      icon: BellRing,
+      title: "Follow ups in chat",
+      text: "Reminders that keep every deal moving.",
+    },
+  ],
+};
+
+export const talentForge: WebProject = {
+  title: "TalentForge AI",
+  category: "AI Recruitment · In Development",
+  description:
+    "A multi agent AI recruitment platform that automates resume screening, candidate and job matching, interview scheduling and hiring analytics using NLP, LLMs and RAG. An in house research build exploring what agentic AI can do for hiring.",
+  highlights: ["Multi Agent AI", "Resume Screening", "Hiring Analytics"],
+  status: inDevelopment,
+  features: [
+    {
+      icon: FileSearch,
+      title: "Resume screening",
+      text: "Agents read and shortlist applications automatically.",
+    },
+    {
+      icon: Workflow,
+      title: "Candidate matching",
+      text: "NLP, LLMs and RAG pair the right people with the right roles.",
+    },
+    {
+      icon: CalendarClock,
+      title: "Interview scheduling",
+      text: "Slots booked without the back and forth.",
+    },
+    {
+      icon: BarChart3,
+      title: "Hiring analytics",
+      text: "A clear view of the whole hiring funnel.",
+    },
+  ],
+};
+
+export const projects: WebProject[] = [hypeVault, whatsappCrm, talentForge];
 
 export const whatsappHref = (project: string) =>
   `https://wa.me/919175789966?text=${encodeURIComponent(
