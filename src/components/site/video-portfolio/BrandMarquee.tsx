@@ -1,5 +1,5 @@
 import { brandLogos, type BrandLogo } from "../brandLogos";
-import { DriftMarquee } from "../video-portfolio/primitives";
+import { DriftMarquee } from "./primitives";
 
 const TILE_WIDTH = 420;
 const TILE_GAP = 12;

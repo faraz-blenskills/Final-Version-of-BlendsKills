@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Area,
   AreaChart,
@@ -11,7 +11,13 @@ import {
   YAxis,
 } from "recharts";
 
-import { FadeIn, outlinePillClass } from "../video-portfolio/primitives";
+import { outlinePillClass } from "../video-portfolio/primitives";
+import {
+  STACK_BODY_HEIGHT as BODY_HEIGHT,
+  StackedCards,
+  panelClass as panel,
+  type StackedCardItem,
+} from "../video-portfolio/StackedCards";
 import {
   AFTER_REVENUE,
   BEFORE_REVENUE,
@@ -23,8 +29,6 @@ import {
   storyText,
   useDeckViewerUrl,
 } from "./data";
-
-const BODY_HEIGHT = "clamp(240px, 40vh, 440px)";
 
 function useInView<T extends Element>() {
   const ref = useRef<T>(null);
@@ -46,64 +50,6 @@ function useInView<T extends Element>() {
   }, []);
   return { ref, inView };
 }
-
-function StackCard({
-  index,
-  category,
-  title,
-  action,
-  progress,
-  range,
-  targetScale,
-  children,
-}: {
-  index: number;
-  category: string;
-  title: string;
-  action: ReactNode;
-  progress: MotionValue<number>;
-  range: [number, number];
-  targetScale: number;
-  children: ReactNode;
-}) {
-  const scale = useTransform(progress, range, [1, targetScale]);
-
-  return (
-    <div className="sticky top-24 h-[85vh] md:top-32">
-      <motion.article
-        style={{ scale, top: `${index * 28}px` }}
-        className="relative origin-top rounded-[40px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:rounded-[50px] sm:p-6 md:rounded-[60px] md:p-8"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-4 sm:gap-6">
-          <div className="flex min-w-0 items-center gap-4 sm:gap-6 md:gap-8">
-            <span
-              className="hero-heading shrink-0 font-black leading-none"
-              style={{ fontSize: "clamp(3rem, 10vw, 140px)" }}
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <div className="min-w-0">
-              <p className="text-xs uppercase tracking-widest text-[#D7E2EA]/60 sm:text-sm">
-                {category}
-              </p>
-              <h3
-                className="mt-1 font-medium uppercase leading-tight text-[#D7E2EA]"
-                style={{ fontSize: "clamp(1.1rem, 2.4vw, 2.2rem)" }}
-              >
-                {title}
-              </h3>
-            </div>
-          </div>
-          {action}
-        </div>
-        <div className="mt-4 sm:mt-6">{children}</div>
-      </motion.article>
-    </div>
-  );
-}
-
-const panel =
-  "rounded-[28px] border border-white/10 bg-[#141414] sm:rounded-[36px] md:rounded-[44px]";
 
 function RevenueTooltip({
   active,
@@ -336,12 +282,10 @@ function StoryCard() {
 }
 
 export function ResultsSection() {
-  const listRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start start", "end end"] });
   const deckUrl = useDeckViewerUrl();
   const [showTable, setShowTable] = useState(false);
 
-  const cards: { category: string; title: string; action: ReactNode; body: ReactNode }[] = [
+  const cards: StackedCardItem[] = [
     {
       category: "Revenue Trend",
       title: "Revenue performance, FY 2025 to FY 2026",
@@ -397,36 +341,5 @@ export function ResultsSection() {
     },
   ];
 
-  return (
-    <section
-      id="results"
-      className="relative z-10 -mt-10 rounded-t-[40px] bg-[#0C0C0C] px-5 pb-24 pt-20 sm:-mt-12 sm:rounded-t-[50px] sm:px-8 sm:pt-24 md:-mt-14 md:rounded-t-[60px] md:px-10 md:pt-32"
-    >
-      <FadeIn>
-        <h2
-          className="hero-heading mb-12 text-center font-black uppercase leading-none tracking-tight sm:mb-16"
-          style={{ fontSize: "clamp(3rem, 12vw, 160px)" }}
-        >
-          Results
-        </h2>
-      </FadeIn>
-
-      <div ref={listRef} className="mx-auto max-w-6xl">
-        {cards.map((card, i) => (
-          <StackCard
-            key={card.category}
-            index={i}
-            category={card.category}
-            title={card.title}
-            action={card.action}
-            progress={scrollYProgress}
-            range={[i / cards.length, 1]}
-            targetScale={1 - (cards.length - 1 - i) * 0.03}
-          >
-            {card.body}
-          </StackCard>
-        ))}
-      </div>
-    </section>
-  );
+  return <StackedCards id="results" heading="Results" cards={cards} />;
 }

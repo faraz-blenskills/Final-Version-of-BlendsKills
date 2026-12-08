@@ -2,11 +2,24 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { AboutSection } from "../components/site/video-portfolio/AboutSection";
 import { ServicesSection } from "../components/site/video-portfolio/ServicesSection";
-import { HeroSection } from "../components/site/performance-portfolio/HeroSection";
-import { BrandMarquee } from "../components/site/performance-portfolio/BrandMarquee";
+import { IntroHero } from "../components/site/video-portfolio/IntroHero";
+import { BrandMarquee } from "../components/site/video-portfolio/BrandMarquee";
+import { ClosingSection } from "../components/site/video-portfolio/ClosingSection";
 import { ResultsSection } from "../components/site/performance-portfolio/ResultsSection";
-import { ClosingSection } from "../components/site/performance-portfolio/ClosingSection";
-import { introText, services } from "../components/site/performance-portfolio/data";
+import {
+  WHATSAPP_URL,
+  closingText,
+  heroIntro,
+  heroTagline,
+  introText,
+  services,
+} from "../components/site/performance-portfolio/data";
+
+const heroLinks = [
+  { label: "About", target: "about" },
+  { label: "Services", target: "services" },
+  { label: "Results", target: "results" },
+];
 
 export const Route = createFileRoute("/performance-marketing-results")({
   head: () => ({
@@ -39,12 +52,17 @@ export const Route = createFileRoute("/performance-marketing-results")({
 function PerformanceMarketingResultsPage() {
   return (
     <div className="kanit-portfolio" style={{ backgroundColor: "#0C0C0C", overflowX: "clip" }}>
-      <HeroSection />
+      <IntroHero links={heroLinks} intro={heroIntro} tagline={heroTagline} />
       <BrandMarquee />
       <AboutSection text={introText} />
       <ServicesSection services={services} />
       <ResultsSection />
-      <ClosingSection />
+      <ClosingSection
+        heading="Let's grow"
+        text={closingText}
+        href={WHATSAPP_URL}
+        label="Get a Free Consultation"
+      />
     </div>
   );
 }

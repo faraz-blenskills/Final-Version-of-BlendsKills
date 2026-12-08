@@ -44,6 +44,14 @@ export const metaStats = [
   { label: "Add to carts", value: "1,610", sub: "in 17 days" },
 ];
 
+export const heroIntro =
+  "We manage the complete performance marketing journey: audience research, campaign strategy, lead generation, conversion optimization, retargeting, and scaling, across search, social, video, and marketplace platforms. Every campaign is measured against acquisition cost, conversion rate, ROAS, and ROI, so budget goes toward what's actually working.";
+
+export const heroTagline = "A performance marketing team turning ad spend into measurable revenue";
+
+export const closingText =
+  "Want results like these for your brand? Tell us about your business and we'll show you what a structured performance marketing engagement could look like.";
+
 export const introText =
   "This is a real engagement from our client roster, with the brand name held back by request. It's the kind of trajectory structured social media management, content strategy and Meta advertising can produce in a matter of months. Numbers like these are what we aim for with every performance marketing client.";
 
